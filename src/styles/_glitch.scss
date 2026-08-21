@@ -1,0 +1,51 @@
+// glitch title
+// clean by default; the red/cyan 3D split only appears during a transition
+.glitch {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  position: relative;
+  color: var(--ink);
+  margin: 0;
+
+  &[data-text]::before,
+  &[data-text]::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0;                 // hidden while idle -> title looks normal
+  }
+}
+
+// only while the stage is transitioning do the titles split into red/cyan 3D
+.is-glitching .glitch[data-text] {
+  &::before { color: var(--red);  animation: gl-r 0.5s steps(6) both; }
+  &::after  { color: var(--cyan); animation: gl-c 0.5s steps(6) both; }
+}
+@keyframes gl-r {
+  0%   { opacity: 1; transform: translate(-8px, -2px); clip-path: inset(8% 0 55% 0); }
+  35%  { opacity: 1; transform: translate(-5px,  2px); clip-path: inset(50% 0 20% 0); }
+  70%  { opacity: 1; transform: translate(-3px,  0);   clip-path: inset(75% 0 6% 0); }
+  100% { opacity: 0; transform: translate(0, 0); clip-path: none; }
+}
+@keyframes gl-c {
+  0%   { opacity: 1; transform: translate(8px, 2px);  clip-path: inset(18% 0 52% 0); }
+  35%  { opacity: 1; transform: translate(5px, -2px); clip-path: inset(58% 0 12% 0); }
+  70%  { opacity: 1; transform: translate(3px,  0);   clip-path: inset(32% 0 40% 0); }
+  100% { opacity: 0; transform: translate(0, 0); clip-path: none; }
+}
+
+.title-xl { font-size: clamp(2.2rem, 6.5vw, 5rem); }
+.lede {
+  max-width: 46rem;
+  color: var(--ink-dim);
+  font-size: clamp(0.92rem, 1.5vw, 1.05rem);
+  line-height: 1.6;
+  text-align: center;
+}

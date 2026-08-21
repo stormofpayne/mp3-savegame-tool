@@ -1,0 +1,43 @@
+// glitch transition (3D cyan/red)
+.glitch-veil {
+  position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: 0;
+
+  &.active { animation: veilFade 0.5s steps(1) both; }
+
+  // two full-screen chromatic slabs that split red/cyan and slide apart -> 3D
+  .chroma {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(180deg, transparent 0 5px, rgba(0,0,0,0.28) 5px 7px);
+    mix-blend-mode: screen;
+
+    &.red  { box-shadow: inset 0 0 120px rgba(255,43,58,0.35); }
+    &.cyan { box-shadow: inset 0 0 120px rgba(22,224,230,0.35); }
+  }
+  &.active .chroma.red  { animation: chromaR 0.5s steps(4) both; }
+  &.active .chroma.cyan { animation: chromaC 0.5s steps(4) both; }
+
+  .bar {
+    position: absolute; left: 0; width: 100%;
+    background: rgba(231,227,216,0.10);
+    mix-blend-mode: screen;
+  }
+  &.active .bar { animation: bars 0.5s steps(3) both; }
+}
+
+@keyframes veilFade { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes chromaR {
+  0% { transform: translateX(-18px); opacity: 0.9; }
+  50% { transform: translateX(-40px); opacity: 0.7; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes chromaC {
+  0% { transform: translateX(18px); opacity: 0.9; }
+  50% { transform: translateX(40px); opacity: 0.7; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes bars {
+  0% { transform: translateX(0); opacity: 0.9; }
+  30% { transform: translateX(-24px); background: rgba(255,43,58,0.22); }
+  60% { transform: translateX(20px); background: rgba(22,224,230,0.22); }
+  100% { transform: translateX(0); opacity: 0; }
+}

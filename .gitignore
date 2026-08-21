@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.asi
+*.obj
+*.lib
+*.exp
+*.pdb
+.DS_Store
+Thumbs.db

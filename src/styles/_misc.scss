@@ -1,0 +1,13 @@
+.back-link {
+  align-self: flex-start;
+  color: var(--ink-dim); font-family: 'Oswald', sans-serif;
+  text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.76rem;
+  background: none; border: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+
+  &:hover { color: var(--gold); }
+}
+
+.result-note { font-size: 0.82rem; color: var(--ink-dim); }
+.hint { font-size: 0.8rem; color: var(--ink-dim); }
+.err-text { color: var(--red); font-size: 0.86rem; }

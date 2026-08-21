@@ -1,0 +1,68 @@
+// panel / inputs / buttons
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+.step-tag {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--gold);
+}
+
+.key-input {
+  font-family: 'JetBrains Mono', monospace !important;
+  letter-spacing: 0.06em;
+  background: rgba(0,0,0,0.45) !important;
+  border: 1px solid var(--panel-border) !important;
+  color: var(--ink) !important;
+  resize: none;
+
+  &:focus {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 0.18rem rgba(212,160,23,0.15) !important;
+    background: rgba(0,0,0,0.6) !important;
+  }
+  &::placeholder { color: #55534c; }
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  color: #14110a;
+  border: none;
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.62rem 1.5rem;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+
+  &:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(212,160,23,0.28); filter: brightness(1.05); color: #14110a; }
+  &:disabled { opacity: 0.4; filter: grayscale(0.4); }
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--panel-border);
+  color: var(--ink-dim);
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.4rem 0.55rem;
+  transition: all 0.15s ease;
+
+  &:hover { color: var(--gold); border-color: var(--gold); }
+}
+
+.linklike {
+  background: none; border: none; padding: 0;
+  color: var(--gold); text-decoration: none; font-size: 0.9rem;
+  border-bottom: 1px dashed rgba(212,160,23,0.4);
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+
+  &:hover { color: var(--gold-bright); }
+}

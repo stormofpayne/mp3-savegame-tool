@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+// square corners everywhere
+.panel, .menu-card, .dropzone, .file-row, .pill, .modal-card, .key-input,
+.btn, .btn-gold, .btn-ghost, .form-control, input, textarea, .badge {
+  border-radius: 0 !important;
+}
