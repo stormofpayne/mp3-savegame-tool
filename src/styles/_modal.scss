@@ -1,7 +1,7 @@
 // modal
 .modal-veil {
   position: fixed; inset: 0; z-index: 60;
-  background: rgba(2,2,3,0.72);
+  background: rgba(14, 6, 1, 0.76);
   backdrop-filter: blur(3px);
   display: flex; align-items: center; justify-content: center;
   padding: 1.2rem;
@@ -15,7 +15,7 @@
 .modal-card {
   width: min(640px, 96vw);
   max-height: 88vh; overflow: auto;
-  background: linear-gradient(160deg, #151418, #0c0c0e);
+  background: linear-gradient(160deg, #2b1708, #140b05);
   border: 1px solid var(--panel-border);
   box-shadow: 0 30px 80px rgba(0,0,0,0.7);
   transform-origin: center;
@@ -42,7 +42,7 @@
     align-items: flex-start;
     gap: 0.9rem;
     padding: 0.8rem 0;
-    border-bottom: 1px solid rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255, 176, 32, 0.10);
     color: var(--ink); font-size: 0.94rem; line-height: 1.5;
 
     &:last-child { border-bottom: none; }

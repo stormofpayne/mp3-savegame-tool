@@ -3,7 +3,7 @@
   background: var(--panel);
   border: 1px solid var(--panel-border);
   backdrop-filter: blur(6px);
-  box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.03);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255, 200, 120, 0.06);
 }
 
 .step-tag {
@@ -17,22 +17,22 @@
 .key-input {
   font-family: 'JetBrains Mono', monospace !important;
   letter-spacing: 0.06em;
-  background: rgba(0,0,0,0.45) !important;
+  background: rgba(30, 15, 5, 0.55) !important;
   border: 1px solid var(--panel-border) !important;
   color: var(--ink) !important;
   resize: none;
 
   &:focus {
     border-color: var(--gold) !important;
-    box-shadow: 0 0 0 0.18rem rgba(212,160,23,0.15) !important;
-    background: rgba(0,0,0,0.6) !important;
+    box-shadow: 0 0 0 0.18rem var(--accent-a16) !important;
+    background: rgba(38, 19, 6, 0.68) !important;
   }
-  &::placeholder { color: #55534c; }
+  &::placeholder { color: #6b503a; }
 }
 
 .btn-gold {
-  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
-  color: #14110a;
+  background: var(--gold-grad);
+  color: #1d0d02;
   border: none;
   font-family: 'Oswald', sans-serif;
   letter-spacing: 0.14em;
@@ -42,7 +42,7 @@
   display: inline-flex; align-items: center; gap: 0.5rem;
   transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
 
-  &:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(212,160,23,0.28); filter: brightness(1.05); color: #14110a; }
+  &:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(255,140,26,0.42); filter: brightness(1.08); color: #1d0d02; }
   &:disabled { opacity: 0.4; filter: grayscale(0.4); }
 }
 
@@ -60,7 +60,7 @@
 .linklike {
   background: none; border: none; padding: 0;
   color: var(--gold); text-decoration: none; font-size: 0.9rem;
-  border-bottom: 1px dashed rgba(212,160,23,0.4);
+  border-bottom: 1px dashed var(--accent-a45);
   cursor: pointer;
   display: inline-flex; align-items: center; gap: 0.35rem;
 

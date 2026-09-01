@@ -16,7 +16,7 @@
   justify-content: space-between;
   padding: clamp(1.2rem, 2.5vw, 2rem);
   border: 1px solid var(--panel-border);
-  background: linear-gradient(160deg, rgba(30,28,24,0.9), rgba(12,12,14,0.92));
+  background: linear-gradient(160deg, rgba(58, 32, 12, 0.92), rgba(20, 11, 5, 0.94));
   color: var(--ink);
   cursor: pointer;
   overflow: hidden;
@@ -28,12 +28,12 @@
   &::after {
     content: '';
     position: absolute; inset: 0;
-    background: radial-gradient(80% 60% at 50% 120%, rgba(212,160,23,0.16), transparent 70%);
+    background: radial-gradient(80% 60% at 50% 120%, rgba(255, 176, 32, 0.30), transparent 72%);
     opacity: 0; transition: opacity 0.3s ease;
   }
 
   &:hover {
-    transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 22px 50px rgba(0,0,0,0.6);
+    transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 22px 50px rgba(0,0,0,0.6), 0 0 0 1px var(--accent-a28), 0 18px 44px rgba(255,140,26,0.18);
     &::after { opacity: 1; }
     .menu-card__title { color: var(--gold-bright); }
   }

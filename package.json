@@ -1,7 +1,7 @@
 {
   "name": "mp3-savegame-tool",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Max Payne 3 save-game decrypt/encrypt tool (in-browser)",
   "scripts": {

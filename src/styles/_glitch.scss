@@ -41,7 +41,26 @@
   100% { opacity: 0; transform: translate(0, 0); clip-path: none; }
 }
 
-.title-xl { font-size: clamp(2.2rem, 6.5vw, 5rem); }
+.title-xl {
+  font-size: clamp(2.2rem, 6.5vw, 5rem);
+
+  // el titulo hereda el degradado amarillo -> naranja del logo
+  background: linear-gradient(180deg, #ffe27a 0%, var(--gold-bright) 32%, var(--gold) 68%, var(--ember) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: 0 0 46px rgba(255, 140, 26, 0.28);
+
+  // los clones del glitch vuelven a color solido
+  &[data-text]::before,
+  &[data-text]::after {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: inherit;
+    text-shadow: none;
+  }
+}
 .lede {
   max-width: 46rem;
   color: var(--ink-dim);

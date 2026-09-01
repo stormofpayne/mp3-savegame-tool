@@ -1,13 +1,27 @@
 :root {
-  --bg: #0a0a0b;
-  --bg-2: #111114;
-  --panel: rgba(20, 20, 24, 0.72);
-  --panel-border: rgba(212, 160, 23, 0.18);
-  --ink: #e7e3d8;
-  --ink-dim: #8a877e;
-  --gold: #d4a017;
-  --gold-bright: #f0c04a;
+  // fondos: negro cálido tirado a marrón/brasa en vez de negro puro
+  --bg: #100a05;
+  --bg-2: #1a0e06;
+  --bg-3: #2a1608;
+  --panel: rgba(40, 22, 9, 0.72);
+  --panel-border: rgba(255, 138, 26, 0.26);
+
+  --ink: #fbeddb;
+  --ink-dim: #b39777;
+
+  // acento principal: naranja -> amarillo (logo MP3)
+  --gold: #ff8c1a;          // naranja
+  --gold-bright: #ffcf3f;   // amarillo
+  --ember: #f0530a;         // naranja quemado (extremo del degradado)
+  --gold-grad: linear-gradient(180deg, var(--gold-bright), var(--gold) 55%, var(--ember));
+
+  // rgba reutilizables del acento
+  --accent-a08: rgba(255, 140, 26, 0.08);
+  --accent-a16: rgba(255, 140, 26, 0.16);
+  --accent-a28: rgba(255, 140, 26, 0.28);
+  --accent-a45: rgba(255, 140, 26, 0.45);
+
   --red: #ff2b3a;
   --cyan: #16e0e6;
-  --ok: #4a9e6a;
+  --ok: #6fbe3f;
 }
