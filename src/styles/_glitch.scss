@@ -1,14 +1,8 @@
-// glitch title
-// clean by default; the red/cyan 3D split only appears during a transition
+// Glitch text: clean by default; while the page changes section (.is-glitching on the stage) it
+// splits into red and cyan copies. The element needs data-text with its own text.
 .glitch {
-  font-family: 'Oswald', sans-serif;
-  text-transform: uppercase;
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: 0.02em;
   position: relative;
-  color: var(--ink);
-  margin: 0;
+  display: inline-block;
 
   &[data-text]::before,
   &[data-text]::after {
@@ -19,11 +13,10 @@
     overflow: hidden;
     pointer-events: none;
     mix-blend-mode: screen;
-    opacity: 0;                 // hidden while idle -> title looks normal
+    opacity: 0;                 // hidden while idle -> text looks normal
   }
 }
 
-// only while the stage is transitioning do the titles split into red/cyan 3D
 .is-glitching .glitch[data-text] {
   &::before { color: var(--red);  animation: gl-r 0.5s steps(6) both; }
   &::after  { color: var(--cyan); animation: gl-c 0.5s steps(6) both; }
@@ -42,17 +35,15 @@
 }
 
 .title-xl {
-  font-size: clamp(2.2rem, 6.5vw, 5rem);
-
-  // el titulo hereda el degradado amarillo -> naranja del logo
-  background: linear-gradient(180deg, #ffe27a 0%, var(--gold-bright) 32%, var(--gold) 68%, var(--ember) 100%);
+  // the title takes the logo's yellow -> orange gradient
+  background: var(--gold-text-grad);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
   text-shadow: 0 0 46px rgba(255, 140, 26, 0.28);
 
-  // los clones del glitch vuelven a color solido
+  // the glitch copies go back to a solid colour
   &[data-text]::before,
   &[data-text]::after {
     background: none;
@@ -60,11 +51,4 @@
     color: inherit;
     text-shadow: none;
   }
-}
-.lede {
-  max-width: 46rem;
-  color: var(--ink-dim);
-  font-size: clamp(0.92rem, 1.5vw, 1.05rem);
-  line-height: 1.6;
-  text-align: center;
 }

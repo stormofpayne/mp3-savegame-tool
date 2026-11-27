@@ -1,0 +1,33 @@
+// Share and load sections: the tools in a sidebar, the save sheet beside them.
+.tool-screen {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.tool-screen__tools {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.tool-screen__alt { align-self: center; }
+.tool-screen__action { width: 100%; }
+
+.tool-screen__sheet {
+  min-height: 480px;
+}
+
+.sheet-empty {
+  display: grid;
+  place-items: center;
+  min-height: 480px;
+  margin: 0;
+  color: var(--ink-dim);
+  font-family: var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,214 @@
+// The save sheet, laid out like a stats page: sub-tabs on a dark strip, a black career card on
+// the left, and stat tiles (label, icon, value on a black bar) or a stat list beside it.
+
+.sheet__tabs {
+  display: flex;
+  background: #000;
+}
+
+.sheet__tab {
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  background: none;
+  color: var(--ink-dim);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover { color: var(--ink); }
+  &.is-active { background: rgba(255, 255, 255, 0.14); color: var(--ink); }
+}
+
+.sheet__body {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.career {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+// ---- the black card on the left ----
+
+.career-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1rem 0.75rem;
+  background: #000;
+}
+
+// Completion ring: an orange arc of --percent over a dark track.
+.emblem {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #111 79%, transparent 80%),
+    conic-gradient(var(--gold) calc(var(--percent) * 1%), #2c2c2c 0);
+}
+
+.emblem__value {
+  font-family: var(--display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.emblem__label {
+  margin-top: 0.15rem;
+  font-family: var(--display);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.career-card__heading {
+  font-family: var(--display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.career-card__subheading {
+  margin-top: 0.2rem;
+  color: var(--gold-bright);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.career-card__rows {
+  margin: 0.75rem 0 0;
+}
+
+.rank-badge {
+  display: grid;
+  justify-items: center;
+  margin: 0.5rem 0 1rem;
+}
+
+.rank-badge__value {
+  font-family: var(--display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+.rank-badge__label {
+  font-family: var(--display);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+// ---- label / value rows, used in the card and the stat list ----
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.78rem;
+
+  dt { color: var(--ink-dim); }
+  dd { margin: 0; text-align: right; font-weight: 600; }
+}
+
+.row--strong {
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  dt, dd { color: var(--ink); font-weight: 700; }
+}
+
+// ---- stat tiles ----
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.7rem 0.45rem 0.45rem;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px),
+    rgba(255, 255, 255, 0.07);
+}
+
+.tile__label {
+  min-height: 2.2em;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.tile__icon { color: #e9e4dc; }
+
+.tile__value {
+  align-self: stretch;
+  padding: 0.3rem 0.4rem;
+  background: #000;
+  font-family: var(--display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1rem;
+  text-align: center;
+}
+
+// ---- multiplayer stat list ----
+
+.stat-list {
+  padding: 0.75rem 1rem;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px),
+    rgba(255, 255, 255, 0.07);
+
+  dl { margin: 0.4rem 0 0; }
+
+  .row {
+    border-bottom-style: dotted;
+    border-bottom-color: rgba(255, 255, 255, 0.25);
+    font-family: var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  dt { color: var(--ink); }
+}
+
+.stat-list__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

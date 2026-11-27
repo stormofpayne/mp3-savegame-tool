@@ -1,130 +1,99 @@
-import React, { useEffect, useRef, useState } from 'react';
-import JSZip from 'jszip';
-import { Folder, ChevronLeft } from 'lucide-react';
-import { decryptSave, FILE_TYPES } from '../lib/mp3.js';
+import React, { useMemo, useRef, useState } from 'react';
+import { Folder } from 'lucide-react';
+import { decryptSave } from '../lib/mp3.js';
+import { buildSharedZip, isEncryptedSaveName } from '../lib/sharedSave.js';
+import { summarizeSaves } from '../lib/saveInfo.js';
+import { downloadBlob } from '../lib/download.js';
+import ToolScreen from './ToolScreen.jsx';
+import FilePicker from './FilePicker.jsx';
+import FileRows from './FileRows.jsx';
+import SaveSummary from './SaveSummary.jsx';
+import GlitchText from './GlitchText.jsx';
 
-const isSave = (name) => name in FILE_TYPES || /^MP3_/.test(name);
+// Decrypts the saves of the user's profile as soon as they are picked, shows what they contain,
+// and packs them into a ZIP anyone can load with their own key.
+export default function ShareSave({ secretKey }) {
+  const [saves, setSaves] = useState([]);   // [{ name, status, plain, meta, error }]
+  const [problem, setProblem] = useState('');
+  const latestPick = useRef(0);
 
-function download(blob, filename) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-}
+  const decrypted = saves.filter((save) => save.status === 'done');
+  const working = saves.some((save) => save.status === 'working');
+  const summary = useMemo(
+    () => summarizeSaves(saves.filter((save) => save.status === 'done').map(({ name, plain }) => ({ name, rbf: plain }))),
+    [saves],
+  );
 
-export default function ShareSave({ secretKey, onBack }) {
-  const dirRef = useRef(null);
-  const [files, setFiles] = useState([]);      // {name, bytes}
-  const [rows, setRows] = useState([]);        // {name, status, note}
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  async function pick(files) {
+    const picked = files.filter((file) => isEncryptedSaveName(file.name)).sort((a, b) => a.name.localeCompare(b.name));
+    const pickId = ++latestPick.current;
 
-  useEffect(() => {
-    if (dirRef.current) {
-      dirRef.current.setAttribute('webkitdirectory', '');
-      dirRef.current.setAttribute('directory', '');
+    setProblem(picked.length ? '' : 'No MP3_ save files found in that selection.');
+    setSaves(picked.map((file) => ({ name: file.name, status: 'working' })));
+
+    for (const file of picked) {
+      const result = await decryptFile(file, secretKey);
+      if (latestPick.current !== pickId) return;   // something else was picked meanwhile
+      setSaves((current) => current.map((save) => (save.name === file.name ? { ...save, ...result } : save)));
     }
-  }, []);
-
-  async function pick(list) {
-    setError(''); setRows([]);
-    const picked = [];
-    for (const f of list) {
-      if (isSave(f.name)) picked.push({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
-    }
-    picked.sort((a, b) => a.name.localeCompare(b.name));
-    setFiles(picked);
-    if (picked.length === 0) setError('No MP3_ save files found in that selection.');
   }
 
-  async function run() {
-    setBusy(true); setError('');
-    const zip = new JSZip();
-    const manifest = { tool: 'mp3-savegame-tool', files: [] };
-    const next = [];
-    let okCount = 0;
-    for (const f of files) {
-      try {
-        const { plain, meta } = await decryptSave(f.bytes, secretKey);
-        zip.file(f.name + '.rbf', plain);
-        manifest.files.push({ name: f.name, ...meta });
-        next.push({ name: f.name, status: 'ok', note: `${plain.length} bytes` });
-        okCount++;
-      } catch (e) {
-        next.push({ name: f.name, status: 'err', note: e.message });
-      }
-      setRows([...next]);
+  async function download() {
+    setProblem('');
+    try {
+      downloadBlob(await buildSharedZip(decrypted, secretKey), 'mp3_shared_save.zip');
+    } catch (error) {
+      setProblem(error.message);
     }
-    if (okCount > 0) {
-      zip.file('manifest.json', JSON.stringify(manifest, null, 2));
-      const blob = await zip.generateAsync({ type: 'blob' });
-      download(blob, 'mp3_shared_save.zip');
-    } else {
-      setError('None of the saves could be decrypted with this key. Wrong account?');
-    }
-    setBusy(false);
   }
+
+  const failedAll = !working && saves.length > 0 && decrypted.length === 0;
 
   return (
-    <div className="screen">
-      <button className="back-link" onClick={onBack}><ChevronLeft size={15} /> Back to menu</button>
-      <div className="text-center">
-        <h2 className="glitch" data-text="Decrypt & export" style={{ fontSize: 'clamp(1.5rem,3.6vw,2.3rem)' }}>
-          Decrypt &amp; export
-        </h2>
-        <p className="lede mt-2">
-          Select your profile folder, usually
-          <span className="mono"> Documents\Rockstar Games\Max Payne 3\Profiles\&lt;id&gt;</span>.
-          The tool decrypts each save and hands you a ZIP of portable <span className="mono">.rbf</span> files
-          plus a small manifest, ready to share.
-        </p>
-      </div>
+    <ToolScreen
+      toolsTitle="Your profile"
+      tools={(
+        <>
+          <FilePicker className="dropzone" folder onPick={pick}>
+            <Folder className="dropzone__icon" size={30} strokeWidth={1.5} />
+            <div className="dropzone__label"><GlitchText>Choose profile folder</GlitchText></div>
+            <div className="hint mono">Documents\Rockstar Games\Max Payne 3\Profiles\&lt;id&gt;</div>
+          </FilePicker>
+          <FilePicker className="linklike tool-screen__alt" onPick={pick}>or select the MP3_ files</FilePicker>
 
-      <div className="panel p-4" style={{ width: 'min(680px, 94vw)' }}>
-        <div className="dropzone" onClick={() => dirRef.current?.click()}>
-          <Folder className="dropzone__icon" size={34} strokeWidth={1.5} />
-          <div className="mt-2" style={{ fontFamily: 'Oswald', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-            Choose profile folder
-          </div>
-          <div className="hint mt-1">or pick the individual MP3_ files</div>
-          <input ref={dirRef} type="file" multiple hidden onChange={(e) => pick([...e.target.files])} />
-        </div>
-        <div className="text-center mt-2">
-          <label className="linklike" style={{ cursor: 'pointer' }}>
-            select files instead
-            <input type="file" multiple hidden onChange={(e) => pick([...e.target.files])} />
-          </label>
-        </div>
+          {saves.length > 0 && <FileRows rows={saves.map(describeRow)} />}
+          {failedAll && <div className="err-text">None of the saves could be decrypted with this key. Wrong account?</div>}
+          {problem && <div className="err-text">{problem}</div>}
 
-        {files.length > 0 && (
-          <div className="mt-3 d-flex flex-column gap-2">
-            {files.map((f) => {
-              const r = rows.find((x) => x.name === f.name);
-              return (
-                <div className="file-row" key={f.name}>
-                  <span className="name">{f.name}</span>
-                  {r
-                    ? <span className={`pill ${r.status}`}>{r.status === 'ok' ? r.note : r.note}</span>
-                    : <span className="pill wait">ready</span>}
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {error && <div className="err-text mt-3">{error}</div>}
-
-        <div className="d-flex justify-content-end mt-4">
-          <button className="btn-gold btn" disabled={busy || files.length === 0} onClick={run}>
-            {busy ? 'Working…' : 'Decrypt & download ZIP'}
+          <button className="btn-gold btn tool-screen__action" disabled={working || decrypted.length === 0} onClick={download}>
+            Download shared ZIP
           </button>
-        </div>
-        <div className="result-note mt-3">
-          The ZIP contains readable <span className="mono">.rbf</span> files. Anyone can turn them back
-          into a working save with the <b>Load Save Game</b> option and their own key.
-        </div>
-      </div>
-    </div>
+          <p className="result-note">
+            The ZIP contains only your decrypted saves and a small manifest. Each file is scanned
+            before the download to make sure your key isn't in it.
+          </p>
+        </>
+      )}
+      sheet={(
+        <SaveSummary
+          summary={working ? null : summary}
+          emptyText={working ? 'Decrypting…' : 'Pick your profile folder and the save shows up here.'}
+        />
+      )}
+    />
   );
+}
+
+async function decryptFile(file, secretKey) {
+  try {
+    const { plain, meta } = await decryptSave(new Uint8Array(await file.arrayBuffer()), secretKey);
+    return { status: 'done', plain, meta };
+  } catch (error) {
+    return { status: 'error', error: error.message };
+  }
+}
+
+function describeRow({ name, status, error }) {
+  const note = { working: 'decrypting…', done: 'decrypted', error }[status];
+  return { name, status, note };
 }

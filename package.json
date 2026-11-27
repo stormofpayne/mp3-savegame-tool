@@ -1,26 +1,25 @@
 {
   "name": "mp3-savegame-tool",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "description": "Max Payne 3 save-game decrypt/encrypt tool (in-browser)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test"
   },
   "dependencies": {
-    "jszip": "^3.10.1",
-    "lucide-react": "^1.33.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.72.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "simple-icons": "16.37.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
-    "sass": "^1.103.1",
-    "vite": "^6.0.7"
-  },
-  "allowScripts": {
-    "esbuild@0.25.12": true
+    "@vitejs/plugin-react": "^6.3.0",
+    "sass": "^1.108.2",
+    "vite": "^8.3.8"
   }
 }

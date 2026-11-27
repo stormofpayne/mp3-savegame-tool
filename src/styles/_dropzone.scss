@@ -1,29 +1,45 @@
 // drop zone / file lists
-.dropzone {
-  border: 1.5px dashed var(--panel-border);
-  padding: clamp(1.4rem, 4vh, 2.6rem);
-  text-align: center;
-  transition: border-color 0.2s ease, background 0.2s ease;
-  cursor: pointer;
-  background: rgba(44, 22, 6, 0.35);
 
-  &:hover, &.drag { border-color: var(--gold); background: var(--accent-a08); }
+// The drop zone is a button that opens the file picker.
+.dropzone {
+  display: block;
+  width: 100%;
+  padding: 1.8rem 1rem;
+  border: none;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover { background: var(--surface-strong); }
 }
 .dropzone__icon { color: var(--gold); }
+.dropzone__label {
+  margin-top: 0.5rem;
+  font-family: var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.file-rows { display: flex; flex-direction: column; gap: 0.35rem; }
 
 .file-row {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 1rem; padding: 0.55rem 0.9rem;
-  border: 1px solid var(--panel-border);
-  background: rgba(44, 22, 6, 0.4); font-size: 0.9rem;
+  gap: 1rem; padding: 0.5rem 0.8rem;
+  background: var(--surface-soft);
+  font-size: 0.85rem;
 
-  .name { font-family: 'JetBrains Mono', monospace; color: var(--ink); }
+  .name { font-family: var(--mono); color: var(--ink); }
 }
 
 .pill {
-  font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.15rem 0.55rem;
+  font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
 
-  &.ok { color: var(--ok); border: 1px solid rgba(74,158,106,0.4); }
-  &.err { color: var(--red); border: 1px solid rgba(255,43,58,0.4); }
-  &.wait { color: var(--ink-dim); border: 1px solid var(--panel-border); }
+  &.ok { color: var(--ok); }
+  &.err { color: var(--red); }
+  &.wait { color: var(--ink-dim); }
 }

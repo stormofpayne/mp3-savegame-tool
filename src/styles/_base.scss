@@ -1,14 +1,15 @@
+// The tool runs on PC only: the layout has fixed sizes and a minimum width.
+
 * { box-sizing: border-box; }
 html, body, #root { min-height: 100%; margin: 0; }
 body {
+  min-width: 1180px;
   background: var(--bg);
   color: var(--ink);
   font-family: 'Inter', system-ui, sans-serif;
-  overflow-x: hidden;
 }
 
-// square corners everywhere
-.panel, .menu-card, .dropzone, .file-row, .pill, .modal-card, .key-input,
-.btn, .btn-gold, .btn-ghost, .form-control, input, textarea, .badge {
-  border-radius: 0 !important;
-}
+button, input, textarea { border-radius: 0; }
+
+// A square orange focus ring instead of the browser's rounded default.
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

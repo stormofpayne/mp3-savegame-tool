@@ -1,0 +1,113 @@
+// The page frame, laid out like a stats site: a masthead (tool name + current section), a light
+// strip of tabs, then the section itself.
+
+.frame {
+  width: 1100px;
+  margin: 0 auto;
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface-strong);
+}
+
+.masthead__brand,
+.masthead__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+// The padding keeps the slanted last letter inside the gradient-clipped box.
+.masthead__brand {
+  padding-right: 0.15em;
+  font-size: 3.4rem;
+  line-height: 0.9;
+}
+
+.masthead__section {
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.masthead__title {
+  font-size: 1.35rem;
+  line-height: 1;
+
+  span { color: var(--gold); }
+}
+
+.masthead__description {
+  margin: 0.35rem 0 0;
+  max-width: 34rem;
+  color: var(--ink-dim);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.tabs {
+  display: flex;
+  align-items: stretch;
+  background: #e6e6e6;
+}
+
+.tabs__tab {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  background: none;
+  color: #111;
+  font-family: var(--display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover:not(:disabled):not(.is-active) { background: #fff; }
+  &.is-active { background: #000; color: var(--ink); cursor: default; }
+  &:disabled { color: #9a9a9a; cursor: default; }
+  &:focus-visible { outline-offset: -2px; }
+
+  // on the light strip, screen blending would hide the glitch copies
+  &:not(.is-active) .glitch::before,
+  &:not(.is-active) .glitch::after { mix-blend-mode: multiply; }
+}
+
+.tabs__key {
+  margin-left: auto;
+  align-self: center;
+  padding: 0.3rem 0.8rem;
+  margin-right: 0.5rem;
+  background: #000;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.section {
+  padding-top: 0.75rem;
+  animation: sectionIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes sectionIn {
+  0% { opacity: 0; transform: translateY(14px) scale(0.995); filter: blur(3px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+// A header bar inside a panel, like the section bars of a stats page.
+.panel-strip {
+  padding: 0.55rem 1rem;
+  background: rgba(255, 255, 255, 0.07);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

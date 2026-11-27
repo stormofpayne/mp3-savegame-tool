@@ -24,6 +24,55 @@
   &.active .bar { animation: bars 0.5s steps(3) both; }
 }
 
+// The page itself breaks up while the veil is on: the whole frame splits into red/cyan and
+// loses horizontal slices, and its blocks slip sideways, out of step with each other.
+.is-glitching {
+  .frame { animation: frameBreak 0.5s steps(1) both; }
+
+  .masthead, .tool-screen__sheet, .key-help,
+  .tile:nth-child(even), .file-row:nth-child(even) { animation: slipLeft 0.5s steps(1) both; }
+
+  .tabs, .tool-screen__sidebar, .key-card,
+  .tile:nth-child(odd), .file-row:nth-child(odd) { animation: slipRight 0.5s steps(1) both; }
+}
+
+// Each clip-path keeps the whole frame except two thin horizontal bands, which drop out.
+@keyframes frameBreak {
+  0% {
+    filter: drop-shadow(-6px 0 rgba(255, 43, 58, 0.75)) drop-shadow(6px 0 rgba(22, 224, 230, 0.75));
+    clip-path: polygon(0 0, 100% 0, 100% 14%, 0 14%, 0 19%, 100% 19%, 100% 47%, 0 47%, 0 50%, 100% 50%, 100% 100%, 0 100%);
+  }
+  20% {
+    transform: translateX(-4px);
+    filter: drop-shadow(10px 0 rgba(255, 43, 58, 0.75)) drop-shadow(-10px 0 rgba(22, 224, 230, 0.75));
+    clip-path: polygon(0 0, 100% 0, 100% 31%, 0 31%, 0 38%, 100% 38%, 100% 72%, 0 72%, 0 76%, 100% 76%, 100% 100%, 0 100%);
+  }
+  40% {
+    transform: translateX(6px);
+    filter: drop-shadow(-4px 0 rgba(255, 43, 58, 0.75)) drop-shadow(4px 0 rgba(22, 224, 230, 0.75));
+    clip-path: polygon(0 0, 100% 0, 100% 8%, 0 8%, 0 11%, 100% 11%, 100% 60%, 0 60%, 0 68%, 100% 68%, 100% 100%, 0 100%);
+  }
+  60% {
+    transform: translateX(-2px);
+    filter: drop-shadow(3px 0 rgba(255, 43, 58, 0.6)) drop-shadow(-3px 0 rgba(22, 224, 230, 0.6));
+  }
+  80%, 100% { transform: none; filter: none; clip-path: none; }
+}
+@keyframes slipLeft {
+  0%  { transform: translateX(-14px); }
+  20% { transform: translateX(9px) skewX(-3deg); }
+  40% { transform: translateX(-22px); }
+  60% { transform: translateX(4px); }
+  80%, 100% { transform: none; }
+}
+@keyframes slipRight {
+  0%  { transform: translateX(14px); }
+  20% { transform: translateX(-9px) skewX(3deg); }
+  40% { transform: translateX(22px); }
+  60% { transform: translateX(-4px); }
+  80%, 100% { transform: none; }
+}
+
 @keyframes veilFade { 0% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes chromaR {
   0% { transform: translateX(-18px); opacity: 0.9; }

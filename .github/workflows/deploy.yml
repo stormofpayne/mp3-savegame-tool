@@ -31,7 +31,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: npm
           cache-dependency-path: package-lock.json
 
@@ -39,6 +39,7 @@ jobs:
         run: |
           Copy-Item plugin\mp3keydump.asi public\mp3keydump.asi -Force
           npm ci
+          npm test
           npm run build
 
       - uses: actions/upload-pages-artifact@v3

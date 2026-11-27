@@ -316,9 +316,3 @@ export async function encryptSave(plain, specialHex, meta) {
   out.set(le32(sum), 16);
   return out;
 }
-
-// quick format check for the key input
-export function looksLikeKey(hex) {
-  const h = (hex || '').replace(/[^0-9a-fA-F]/g, '');
-  return h.length === 64;
-}
